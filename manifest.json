@@ -1,0 +1,15 @@
+{
+    "name": "journal.guepe_wasp",
+    "description": "Journaling App",
+    "architecture": "$ENV{ARCH}",
+    "title": "Journal",
+    "hooks": {
+        "journal": {
+            "apparmor": "journal.apparmor",
+            "desktop":  "journal.desktop"
+        }
+    },
+    "version": "1.0.0",
+    "maintainer": "Pierre-Henri Delaval <ph@pm.me>",
+    "framework" : "$ENV{CLICK_FRAMEWORK}"
+}
