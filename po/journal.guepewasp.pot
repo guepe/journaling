@@ -1,0 +1,185 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 21:29+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: qml/DayPage.qml:48 qml/Home.qml:88 qml/ComposePage.qml:132
+msgid "Mon carnet"
+msgstr ""
+
+#: qml/DayPage.qml:52
+msgid "Retour à Mon carnet"
+msgstr ""
+
+#: qml/DayPage.qml:84
+msgid "Une journée à compléter. Rien n’a encore été écrit."
+msgstr ""
+
+#: qml/DayPage.qml:90
+msgid "Ajouter un moment"
+msgstr ""
+
+#: qml/DayPage.qml:92
+msgid "Ajouter un moment à cette journée"
+msgstr ""
+
+#: qml/DayPage.qml:168
+msgid "Photo introuvable : %1"
+msgstr ""
+
+#: qml/DayPage.qml:182
+msgid "Lieu noté"
+msgstr ""
+
+#: qml/Home.qml:101
+msgid "Rechercher"
+msgstr ""
+
+#: qml/Home.qml:114
+msgid "Écrire"
+msgstr ""
+
+#: qml/Home.qml:116
+msgid "Écrire un moment"
+msgstr ""
+
+#: qml/Home.qml:125
+msgid "Fil"
+msgstr ""
+
+#: qml/Home.qml:125
+msgid "Liste"
+msgstr ""
+
+#: qml/Home.qml:129
+msgid "Changer de présentation"
+msgstr ""
+
+#: qml/Home.qml:150
+msgid "Un ajout n’a pas été terminé."
+msgstr ""
+
+#: qml/Home.qml:155 qml/Home.qml:157
+msgid "Réessayer cet ajout"
+msgstr ""
+
+#: qml/Home.qml:183
+msgid "Chercher un souvenir…"
+msgstr ""
+
+#: qml/Home.qml:223
+msgid "Aucun souvenir ne correspond."
+msgstr ""
+
+#: qml/Home.qml:224
+msgid ""
+"Aucune journée trouvée.\n"
+"Le coffre attendu est :\n"
+"%1"
+msgstr ""
+
+#: qml/ComposePage.qml:59
+msgid "Au plus 20 photos par moment."
+msgstr ""
+
+#: qml/ComposePage.qml:86
+msgid "Quelques mots ou une photo suffisent."
+msgstr ""
+
+#: qml/ComposePage.qml:108 qml/ComposePage.qml:313
+msgid "Brouillon repris."
+msgstr ""
+
+#: qml/ComposePage.qml:135
+msgid "Retour à Mon carnet, le brouillon est gardé"
+msgstr ""
+
+#: qml/ComposePage.qml:160
+msgid "Garder un moment"
+msgstr ""
+
+#: qml/ComposePage.qml:185 qml/ComposePage.qml:189
+msgid "Une autre question"
+msgstr ""
+
+#: qml/ComposePage.qml:196
+msgid "Ton texte"
+msgstr ""
+
+#: qml/ComposePage.qml:203
+msgid "Écris ici…"
+msgstr ""
+
+#: qml/ComposePage.qml:216 qml/ComposePage.qml:245
+msgid "Photos"
+msgstr ""
+
+#: qml/ComposePage.qml:233
+msgid "Retirer cette photo"
+msgstr ""
+
+#: qml/ComposePage.qml:248
+msgid "Ajouter des photos"
+msgstr ""
+
+#: qml/ComposePage.qml:254
+msgid "Étiquettes"
+msgstr ""
+
+#: qml/ComposePage.qml:292
+msgid "Ajouter une étiquette"
+msgstr ""
+
+#: qml/ComposePage.qml:303
+msgid "Ajouter"
+msgstr ""
+
+#: qml/ComposePage.qml:305
+msgid "Ajouter l’étiquette"
+msgstr ""
+
+#: qml/ComposePage.qml:323 qml/ComposePage.qml:326
+msgid "Abandonner le brouillon"
+msgstr ""
+
+#: qml/ComposePage.qml:336
+msgid "Supprimer ce brouillon ? Le texte sera perdu."
+msgstr ""
+
+#: qml/ComposePage.qml:341
+msgid "Garder"
+msgstr ""
+
+#: qml/ComposePage.qml:346
+msgid "Supprimer"
+msgstr ""
+
+#: qml/ComposePage.qml:378
+msgid "Ce brouillon date d’avant minuit. À quelle journée l’ajouter ?"
+msgstr ""
+
+#: qml/ComposePage.qml:389
+msgid "Aujourd’hui"
+msgstr ""
+
+#: qml/ComposePage.qml:400
+msgid "Enregistrement…"
+msgstr ""
+
+#: qml/ComposePage.qml:400 qml/ComposePage.qml:404
+msgid "Enregistrer"
+msgstr ""

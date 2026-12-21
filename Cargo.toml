@@ -10,6 +10,11 @@ qmetaobject = "0.2.9"
 gettext-rs = "0.7"
 cstr = "0.2.11"
 cpp = "0.5"
+carnet-core = { path = "crates/carnet-core" }
+serde_json = "1"
 
 [build-dependencies]
 cpp_build = "0.5"
+
+[workspace]
+members = [".", "crates/carnet-core"]

@@ -1,6 +1,7 @@
 clickable_minimum_required: 8.8.0
 builder: rust
-kill: journal
+# Téléphone cible : Ubuntu Touch 24.04-2.x (merlin, arm64, Qt 5.15).
+framework: ubuntu-touch-24.04-2.x
 install_root_data:
 - manifest.json
 - journal.apparmor

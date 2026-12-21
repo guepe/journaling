@@ -1,5 +1,5 @@
 {
-    "name": "journal.guepe_wasp",
+    "name": "journal.guepewasp",
     "description": "Journaling App",
     "architecture": "$ENV{ARCH}",
     "title": "Journal",

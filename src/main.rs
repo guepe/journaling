@@ -26,19 +26,8 @@ use gettextrs::{bindtextdomain, textdomain};
 use qmetaobject::*;
 use cpp::cpp;
 
+mod bridge;
 mod qrc;
-
-#[derive(QObject, Default)]
-struct Greeter {
-    base: qt_base_class!(trait QObject),
-    name: qt_property!(QString; NOTIFY name_changed),
-    name_changed: qt_signal!(),
-    compute_greetings: qt_method!(
-        fn compute_greetings(&self, verb: String) -> QString {
-            format!("{verb} {}", self.name).into()
-        }
-    ),
-}
 
 fn main() {
     init_gettext();
@@ -48,12 +37,12 @@ fn main() {
             #include <QtCore/QString>
         }}
         cpp! {[]{
-            QCoreApplication::setApplicationName(QStringLiteral("journal.guepe_wasp"));
+            QCoreApplication::setApplicationName(QStringLiteral("journal.guepewasp"));
         }}
     }
     QQuickStyle::set_style("Suru");
     qrc::load();
-    qml_register_type::<Greeter>(cstr!("Greeter"), 1, 0, cstr!("Greeter"));
+    qml_register_type::<bridge::Carnet>(cstr!("Carnet"), 1, 0, cstr!("Carnet"));
 
     let mut engine = QmlEngine::new();
     engine.load_file("qrc:/qml/Main.qml".into());
@@ -61,7 +50,7 @@ fn main() {
 }
 
 fn init_gettext() {
-    let domain = "journal.guepe_wasp";
+    let domain = "journal.guepewasp";
     textdomain(domain).expect("Failed to set gettext domain");
 
     let mut app_dir_path = env::current_dir().expect("Failed to get the app working directory");
