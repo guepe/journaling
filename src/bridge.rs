@@ -198,8 +198,13 @@ impl Carnet {
     fn load_draft(&self, target_day: QString) -> QString {
         let target = target_day.to_string();
         let out = match draft::load(&data_root()) {
-            Some(d) => json!({ "id": d.id, "text": d.text, "day": d.day, "mode": d.mode, "restored": true,
-                               "photos": photos_json(&d.photos) }),
+            Some(d) => {
+                // Une photo dont le fichier a disparu n'est pas affichée (carré blanc) : on le signale.
+                let (here, gone): (Vec<_>, Vec<_>) =
+                    d.photos.iter().cloned().partition(|p| draft::photo_file(&data_root(), p).is_file());
+                json!({ "id": d.id, "text": d.text, "day": d.day, "mode": d.mode, "restored": true,
+                        "photos": photos_json(&here), "lostPhotos": gone.len() })
+            }
             None => json!({ "id": store::new_id(), "text": "", "day": target, "photos": [],
                            "mode": if target.is_empty() { "today" } else { "fixed" }, "restored": false }),
         };

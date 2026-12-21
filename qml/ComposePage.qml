@@ -91,8 +91,12 @@ Item {
         message = ""
         var r = JSON.parse(carnet.save_moment(draftId, area.text, target, nowTime(), photosJson()))
         busy = false
-        if (r.ok) saved(target)
-        else message = r.error
+        if (r.ok) {
+            // Le brouillon est effacé : plus aucune écriture (sinon `onDestruction` le recréerait).
+            saveTimer.stop()
+            loading = true
+            saved(target)
+        } else message = r.error
     }
 
     Component.onCompleted: {
@@ -105,7 +109,8 @@ Item {
         loading = false
         popular = JSON.parse(carnet.popular_tags())
         refreshTags()
-        if (d.restored) message = i18n.tr("Brouillon repris.")
+        if (d.lostPhotos > 0) message = i18n.tr("Une photo du brouillon est introuvable : rechoisis-la.")
+        else if (d.restored) message = i18n.tr("Brouillon repris.")
         else area.forceActiveFocus()
     }
 

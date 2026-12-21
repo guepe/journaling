@@ -229,18 +229,19 @@ Item {
     Component {
         id: listRow
         Item {
+            readonly property var r: row || ({ day: "2000-01-01", title: "", excerpt: "", thumb: "" })
             height: Math.max(units.gu(11), body.implicitHeight + units.gu(3))
             Column {
                 id: dateCol
                 x: units.gu(2); y: units.gu(1.6); width: units.gu(6)
                 Text {
                     width: parent.width; horizontalAlignment: Text.AlignHCenter
-                    text: row.day.slice(8, 10).replace(/^0/, "")
+                    text: r.day.slice(8, 10).replace(/^0/, "")
                     color: theme.ink; font.pixelSize: units.gu(3.4); font.bold: true
                 }
                 Text {
                     width: parent.width; horizontalAlignment: Text.AlignHCenter
-                    text: home.dateOf(row.day).toLocaleDateString(home.fr, "ddd").toUpperCase()
+                    text: home.dateOf(r.day).toLocaleDateString(home.fr, "ddd").toUpperCase()
                     color: theme.muted; font.pixelSize: units.gu(1.5)
                 }
             }
@@ -250,21 +251,21 @@ Item {
                           rightMargin: units.gu(2); top: parent.top; topMargin: units.gu(1.6) }
                 spacing: units.gu(0.4)
                 Text {
-                    width: parent.width; text: row.title; wrapMode: Text.Wrap; maximumLineCount: 2
+                    width: parent.width; text: r.title; wrapMode: Text.Wrap; maximumLineCount: 2
                     elide: Text.ElideRight; color: theme.ink; font.pixelSize: units.gu(2.1); font.bold: true
                 }
                 Text {
-                    visible: row.excerpt !== ""
-                    width: parent.width; text: row.excerpt; wrapMode: Text.Wrap; maximumLineCount: 2
+                    visible: r.excerpt !== ""
+                    width: parent.width; text: r.excerpt; wrapMode: Text.Wrap; maximumLineCount: 2
                     elide: Text.ElideRight; color: theme.muted; font.pixelSize: units.gu(1.8)
                 }
             }
             Image {
                 id: thumbImg
-                visible: row.thumb !== ""
+                visible: r.thumb !== ""
                 anchors { right: parent.right; rightMargin: units.gu(2); top: parent.top; topMargin: units.gu(1.6) }
                 width: units.gu(8); height: units.gu(8)
-                source: row.thumb; sourceSize.width: 400; sourceSize.height: 400
+                source: r.thumb; sourceSize.width: 400; sourceSize.height: 400
                 fillMode: Image.PreserveAspectCrop; asynchronous: true
             }
             Rectangle {
@@ -272,8 +273,8 @@ Item {
                 height: 1; color: theme.line
             }
             Accessible.role: Accessible.Button
-            Accessible.name: home.capital(home.dateOf(row.day).toLocaleDateString(home.fr, "dddd d MMMM")) + ". " + row.title
-            MouseArea { anchors.fill: parent; onClicked: home.openDay(row.day) }
+            Accessible.name: home.capital(home.dateOf(r.day).toLocaleDateString(home.fr, "dddd d MMMM")) + ". " + r.title
+            MouseArea { anchors.fill: parent; onClicked: home.openDay(r.day) }
         }
     }
 
@@ -281,28 +282,29 @@ Item {
     Component {
         id: feedRow
         Item {
+            readonly property var r: row || ({ day: "2000-01-01", title: "", excerpt: "", thumb: "" })
             height: feedCol.implicitHeight + units.gu(3.5)
             Column {
                 id: feedCol
                 anchors { left: parent.left; right: parent.right; margins: units.gu(2); top: parent.top; topMargin: units.gu(1.5) }
                 spacing: units.gu(0.8)
                 Text {
-                    text: home.capital(home.dateOf(row.day).toLocaleDateString(home.fr, "dddd d MMMM"))
+                    text: home.capital(home.dateOf(r.day).toLocaleDateString(home.fr, "dddd d MMMM"))
                     color: theme.muted; font.pixelSize: units.gu(1.7)
                 }
                 Text {
-                    width: parent.width; text: row.title; wrapMode: Text.Wrap
+                    width: parent.width; text: r.title; wrapMode: Text.Wrap
                     color: theme.ink; font.pixelSize: units.gu(2.4); font.bold: true
                 }
                 Text {
-                    visible: row.excerpt !== ""
-                    width: parent.width; text: row.excerpt; wrapMode: Text.Wrap; maximumLineCount: 5
+                    visible: r.excerpt !== ""
+                    width: parent.width; text: r.excerpt; wrapMode: Text.Wrap; maximumLineCount: 5
                     elide: Text.ElideRight; color: theme.ink; font.pixelSize: units.gu(2); lineHeight: 1.3
                 }
                 Image {
-                    visible: row.thumb !== ""
+                    visible: r.thumb !== ""
                     width: parent.width; height: visible ? units.gu(24) : 0
-                    source: row.thumb; sourceSize.width: 900
+                    source: r.thumb; sourceSize.width: 900
                     fillMode: Image.PreserveAspectCrop; asynchronous: true
                 }
             }
@@ -311,8 +313,8 @@ Item {
                 height: 1; color: theme.line
             }
             Accessible.role: Accessible.Button
-            Accessible.name: home.capital(home.dateOf(row.day).toLocaleDateString(home.fr, "dddd d MMMM")) + ". " + row.title
-            MouseArea { anchors.fill: parent; onClicked: home.openDay(row.day) }
+            Accessible.name: home.capital(home.dateOf(r.day).toLocaleDateString(home.fr, "dddd d MMMM")) + ". " + r.title
+            MouseArea { anchors.fill: parent; onClicked: home.openDay(r.day) }
         }
     }
 }

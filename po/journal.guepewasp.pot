@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 21:29+0000\n"
+"POT-Creation-Date: 2026-12-21 21:35+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: qml/DayPage.qml:48 qml/Home.qml:88 qml/ComposePage.qml:132
+#: qml/DayPage.qml:48 qml/Home.qml:88 qml/ComposePage.qml:137
 msgid "Mon carnet"
 msgstr ""
 
@@ -100,86 +100,90 @@ msgstr ""
 msgid "Quelques mots ou une photo suffisent."
 msgstr ""
 
-#: qml/ComposePage.qml:108 qml/ComposePage.qml:313
+#: qml/ComposePage.qml:112
+msgid "Une photo du brouillon est introuvable : rechoisis-la."
+msgstr ""
+
+#: qml/ComposePage.qml:113 qml/ComposePage.qml:318
 msgid "Brouillon repris."
 msgstr ""
 
-#: qml/ComposePage.qml:135
+#: qml/ComposePage.qml:140
 msgid "Retour à Mon carnet, le brouillon est gardé"
 msgstr ""
 
-#: qml/ComposePage.qml:160
+#: qml/ComposePage.qml:165
 msgid "Garder un moment"
 msgstr ""
 
-#: qml/ComposePage.qml:185 qml/ComposePage.qml:189
+#: qml/ComposePage.qml:190 qml/ComposePage.qml:194
 msgid "Une autre question"
 msgstr ""
 
-#: qml/ComposePage.qml:196
+#: qml/ComposePage.qml:201
 msgid "Ton texte"
 msgstr ""
 
-#: qml/ComposePage.qml:203
+#: qml/ComposePage.qml:208
 msgid "Écris ici…"
 msgstr ""
 
-#: qml/ComposePage.qml:216 qml/ComposePage.qml:245
+#: qml/ComposePage.qml:221 qml/ComposePage.qml:250
 msgid "Photos"
 msgstr ""
 
-#: qml/ComposePage.qml:233
+#: qml/ComposePage.qml:238
 msgid "Retirer cette photo"
 msgstr ""
 
-#: qml/ComposePage.qml:248
+#: qml/ComposePage.qml:253
 msgid "Ajouter des photos"
 msgstr ""
 
-#: qml/ComposePage.qml:254
+#: qml/ComposePage.qml:259
 msgid "Étiquettes"
 msgstr ""
 
-#: qml/ComposePage.qml:292
+#: qml/ComposePage.qml:297
 msgid "Ajouter une étiquette"
 msgstr ""
 
-#: qml/ComposePage.qml:303
+#: qml/ComposePage.qml:308
 msgid "Ajouter"
 msgstr ""
 
-#: qml/ComposePage.qml:305
+#: qml/ComposePage.qml:310
 msgid "Ajouter l’étiquette"
 msgstr ""
 
-#: qml/ComposePage.qml:323 qml/ComposePage.qml:326
+#: qml/ComposePage.qml:328 qml/ComposePage.qml:331
 msgid "Abandonner le brouillon"
 msgstr ""
 
-#: qml/ComposePage.qml:336
+#: qml/ComposePage.qml:341
 msgid "Supprimer ce brouillon ? Le texte sera perdu."
 msgstr ""
 
-#: qml/ComposePage.qml:341
+#: qml/ComposePage.qml:346
 msgid "Garder"
 msgstr ""
 
-#: qml/ComposePage.qml:346
+#: qml/ComposePage.qml:351
 msgid "Supprimer"
 msgstr ""
 
-#: qml/ComposePage.qml:378
+#: qml/ComposePage.qml:383
 msgid "Ce brouillon date d’avant minuit. À quelle journée l’ajouter ?"
 msgstr ""
 
-#: qml/ComposePage.qml:389
+#: qml/ComposePage.qml:394
 msgid "Aujourd’hui"
 msgstr ""
 
-#: qml/ComposePage.qml:400
+#: qml/ComposePage.qml:405
 msgid "Enregistrement…"
 msgstr ""
 
-#: qml/ComposePage.qml:400 qml/ComposePage.qml:404
+#: qml/ComposePage.qml:405 qml/ComposePage.qml:409
 msgid "Enregistrer"
 msgstr ""

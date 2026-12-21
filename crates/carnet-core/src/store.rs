@@ -136,6 +136,17 @@ fn plan_photo_path(vault: &Vault, name: &str) -> String {
     candidate
 }
 
+/// Le bloc déjà écrit sous cet identifiant est-il celui que l'on s'apprête à enregistrer ?
+fn same_moment(note: &str, id: &str, input: &CaptureInput) -> bool {
+    if !input.photos.is_empty() {
+        return false;
+    }
+    let Some(start) = note.find(&marker(id)) else { return false };
+    let block = &note[start..];
+    let end = block.find(&format!("<!-- /carnet-mobile:capture:{id}")).unwrap_or(block.len());
+    block[..end].contains(input.text.trim())
+}
+
 /// Étape 1 : prépare l'opération et écrit le reçu. Rien n'est encore modifié dans le coffre.
 pub fn begin(vault: &Vault, data: &Path, input: &CaptureInput) -> Result<Operation, String> {
     let rel = note_path(&vault.folder, &input.day).map_err(|e| e.0.to_string())?;
@@ -149,9 +160,18 @@ pub fn begin(vault: &Vault, data: &Path, input: &CaptureInput) -> Result<Operati
     if input.photos.len() > MAX_PHOTOS {
         return Err(format!("Au plus {MAX_PHOTOS} photos par moment."));
     }
-    let id = input.draft_id.clone().unwrap_or_else(new_id);
+    let mut id = input.draft_id.clone().unwrap_or_else(new_id);
     if !valid_id(&id) {
         return Err("Identifiant de brouillon invalide.".into());
+    }
+    // Reprise d'un ajout déjà fait (même texte, sans photo) : le marqueur suffit, rien n'est réécrit.
+    // Mais un identifiant déjà présent avec un contenu différent est un NOUVEAU moment : lui donner
+    // l'ancien identifiant le ferait taire sans rien enregistrer (texte ou photos perdus).
+    if exists {
+        let current = fs::read_to_string(vault.root.join(&rel)).map_err(|e| io_err("Lecture de la note", e))?;
+        if current.contains(&marker(&id)) && !same_moment(&current, &id, input) {
+            id = new_id();
+        }
     }
     let mut photos: Vec<PhotoPlan> = Vec::new();
     for (i, p) in input.photos.iter().enumerate() {
@@ -371,6 +391,28 @@ mod tests {
         save(&e.vault, &e.data, &CaptureInput { draft_id: id, ..input("Une") }).unwrap();
         assert_eq!(note(&e), before);
         assert!(save(&e.vault, &e.data, &CaptureInput { draft_id: Some("../mauvais".into()), ..input("x") }).is_err());
+    }
+
+    #[test]
+    fn identifiant_reutilise_avec_un_autre_contenu_ne_fait_pas_taire_l_ajout() {
+        // Régression : brouillon fantôme au même identifiant qu'un moment déjà enregistré, puis photo ajoutée.
+        let e = env("p", true);
+        let id = Some("e5df09d9d0407ed72b3f1d8d16db462e".to_string());
+        save(&e.vault, &e.data, &CaptureInput { draft_id: id.clone(), ..input("la vie est") }).unwrap();
+        // Même texte, avec une photo : ce n'est pas la même capture.
+        save(&e.vault, &e.data, &CaptureInput { draft_id: id.clone(), photos: vec![png(7)], ..input("la vie est") }).unwrap();
+        let n = note(&e);
+        assert_eq!(n.matches(CAPTURE_PREFIX).count(), 2, "deux moments distincts");
+        assert!(n.contains("![[carnet-2026-12-12-"));
+        assert_eq!(fs::read_dir(e.root.join("Photos")).unwrap().count(), 1, "la photo est bien copiée");
+        // Autre texte sous le même identifiant : nouveau moment aussi.
+        save(&e.vault, &e.data, &CaptureInput { draft_id: id.clone(), ..input("un autre texte") }).unwrap();
+        assert_eq!(note(&e).matches(CAPTURE_PREFIX).count(), 3);
+        // Exactement la première capture rejouée (même texte, sans photo) : toujours idempotente.
+        let before = note(&e);
+        let r = save(&e.vault, &e.data, &CaptureInput { draft_id: id, ..input("la vie est") }).unwrap();
+        assert!(r.recovered);
+        assert_eq!(note(&e), before);
     }
 
     #[test]
