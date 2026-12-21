@@ -207,9 +207,15 @@ Item {
         }
         delegate: Loader {
             width: view.width
+            // Copie des champs à la création : aucune liaison au modèle, donc aucune erreur
+            // quand la liste est rechargée et que les anciennes lignes sont détruites.
+            property var row: null
+            active: row !== null
             sourceComponent: home.mode === "list" ? listRow : feedRow
-            property var row: model
-            Component.onCompleted: if (index >= days.count - 5) home.loadMore()
+            Component.onCompleted: {
+                row = { day: model.day, title: model.title, excerpt: model.excerpt, thumb: model.thumb }
+                if (index >= days.count - 5) home.loadMore()
+            }
         }
 
         Text {
@@ -261,6 +267,7 @@ Item {
                 }
             }
             Image {
+                autoTransform: true
                 id: thumbImg
                 visible: r.thumb !== ""
                 anchors { right: parent.right; rightMargin: units.gu(2); top: parent.top; topMargin: units.gu(1.6) }
@@ -302,6 +309,7 @@ Item {
                     elide: Text.ElideRight; color: theme.ink; font.pixelSize: units.gu(2); lineHeight: 1.3
                 }
                 Image {
+                    autoTransform: true
                     visible: r.thumb !== ""
                     width: parent.width; height: visible ? units.gu(24) : 0
                     source: r.thumb; sourceSize.width: 900

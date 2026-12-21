@@ -155,6 +155,7 @@ Item {
         Column {
             width: content.width; spacing: units.gu(0.6)
             Image {
+                autoTransform: true
                 id: pic
                 visible: block.src !== ""
                 width: parent.width

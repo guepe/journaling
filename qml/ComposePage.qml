@@ -226,6 +226,7 @@ Item {
                     delegate: Item {
                         width: units.gu(13); height: units.gu(13)
                         Image {
+                            autoTransform: true
                             anchors.fill: parent
                             source: modelData.url; sourceSize.width: 300; sourceSize.height: 300
                             fillMode: Image.PreserveAspectCrop; asynchronous: true
